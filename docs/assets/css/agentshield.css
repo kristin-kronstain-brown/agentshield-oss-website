@@ -1,0 +1,67 @@
+/* agentshield brand layer, loaded after docs-theme-extras' brand-oss.css.
+   Keeps the agentshield look shared with the marketing site and the blog:
+   Bricolage Grotesque, JetBrains Mono, the logo purple (#7b33ea, about
+   hsl(264, 81%, 56%)) and deep violet (#12012a). The same tokens live in
+   src/app/globals.css and blog/assets/css/blog.css. */
+
+/* ── Brand colors ────────────────────────────────────────────────────── */
+:root {
+  --primary-hue: 264deg;
+  --primary-saturation: 81%;
+  --primary-lightness: 56%;
+  --theme-primary:       #7b33ea;
+  --theme-primary-hover: #5d1bc4;
+  --theme-primary-tint:  rgba(123, 51, 234, 0.1);
+  /* #7b33ea clears 4.5:1 on white, so link text can use the accent itself. */
+  --theme-link:          #7b33ea;
+  --theme-link-hover:    #5d1bc4;
+}
+.dark {
+  --primary-lightness: 72%;
+  --theme-primary:       #b69cff;
+  --theme-primary-tint:  rgba(182, 156, 255, 0.12);
+  --theme-link:          #b69cff;
+  --theme-link-hover:    #d4c5ff;
+}
+
+/* ── Sidebar active item ─────────────────────────────────────────────── */
+/* docs-theme-extras hard-codes the active sidebar link to Tailwind blue
+   (light) and indigo (dark) instead of reading --theme-primary, so the brand
+   override above does not reach it. Same selectors, agentshield purple. */
+.sidebar-link.sidebar-active-item {
+  color: #5d1bc4;
+  background: #f1eafe;
+}
+.dark .sidebar-link.sidebar-active-item {
+  color: #d4c5ff;
+  background: rgba(182, 156, 255, 0.14);
+}
+
+/* ── Typography ──────────────────────────────────────────────────────── */
+body,
+.content h1, .content h2, .content h3, .content h4, .content h5, .content h6,
+.nav-container {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+code, kbd, samp, pre {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-feature-settings: "calt" 0;
+}
+
+/* ── Diagrams ────────────────────────────────────────────────────────── */
+/* Wide Mermaid diagrams scroll inside their own box instead of shrinking to
+   unreadable text. The previous docs layout used the same 36rem minimum. */
+.content .mermaid {
+  overflow-x: auto;
+}
+.content .mermaid svg {
+  min-width: 36rem;
+}
+/* The theme draws light-mode diagrams with Mermaid's "default" theme, whose
+   subgraph boxes are yellow. Tint them to the brand instead. Mermaid writes its
+   styles inside each SVG with id-scoped selectors, so these need !important.
+   Dark mode uses Mermaid's "dark" theme, which already fits. */
+html:not(.dark) .content .mermaid .cluster rect {
+  fill: #f6f1ff !important;
+  stroke: #d8c6fb !important;
+}

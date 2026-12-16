@@ -1,0 +1,7 @@
+{{- /* agentshield override of Hextra's favicons.html. Hextra links .ico and .png
+       favicons that this site does not provide, so they would fall back to
+       Hextra's own stock icons. Link only the agentshield mark on its purple
+       tile, the same favicon the blog and the previous docs layout used. */ -}}
+{{- with resources.Get "imgs/mark-color.svg" | fingerprint }}
+<link rel="icon" href="{{ .RelPermalink }}" type="image/svg+xml" id="favicon-svg" />
+{{- end }}

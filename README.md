@@ -16,11 +16,11 @@ Agentshield is open source defense against lateral movement across Kubernetes an
 | `public/` | Shared fonts, logo files, and product screenshots, plus Cloudflare Pages headers |
 | `scripts/` | Blog social-card generator and the product screenshot capture script |
 
-The marketing site, docs, and blog share one set of design tokens, anchored on the logo's purple (`#7b33ea`) and deep violet (`#12012a`), and the same font files in `public/fonts/`. The tokens live in `src/app/globals.css`, `docs/assets/css/docs.css`, and `blog/assets/css/blog.css`, so change them in all three. The logo files in `public/brand/` are the official artwork with the artboard cropped to the artwork, and the docs and blog mount them from there.
+The marketing site, docs, and blog share one set of design tokens, anchored on the logo's purple (`#7b33ea`) and deep violet (`#12012a`), and the same font files in `public/fonts/`. The tokens live in `src/app/globals.css`, `docs/assets/css/agentshield.css`, and `blog/assets/css/blog.css`, so change them in all three. The logo files in `public/brand/` are the official artwork with the artboard cropped to the artwork, and the docs and blog mount them from there.
 
 ## Local development
 
-Install Node.js, npm, and [Hugo Extended](https://gohugo.io/installation/), then install the locked dependencies:
+Install Node.js, npm, [Hugo Extended](https://gohugo.io/installation/), and [Go](https://go.dev/doc/install), then install the locked dependencies. The documentation site imports its theme, [docs-theme-extras](https://github.com/solo-io/docs-theme-extras) on top of [Hextra](https://imfing.github.io/hextra/), as a Hugo module, and Hugo needs Go to download it.
 
 ```bash
 npm ci
@@ -38,11 +38,11 @@ Next.js proxies `/docs/*` and `/blog/*` to their Hugo servers during local devel
 
 ## Writing docs
 
-Docs are Markdown in `docs/content/`. Sections are folders with an `_index.md`, and `weight` in the front matter orders the sidebar and the previous and next links. A `callout` shortcode is available for notes. Docs describe what the product does today, so check a claim against the product repository before adding it.
+Docs are Markdown in `docs/content/`. Sections are folders with an `_index.md`, and `weight` in the front matter orders pages within a section. The order of the top-level sections in the sidebar is the `sidebar:` list in `docs/content/_index.md`, so add a new section there too. For notes, use a GitHub-style alert (`> [!NOTE]`) or the theme's `callout` shortcode. Docs describe what the product does today, so check a claim against the product repository before adding it.
 
 This repository is the source of truth for product documentation. The product repository links to these pages at `https://agent-shield.dev/docs/`; update documentation here when product behavior changes. The site keeps canonical references for overlapping guides and redirects their previous URLs. Keep a topic's contract or procedure in one page and link to it from overviews and related guides.
 
-Mermaid code fences render as diagrams using the locally installed `mermaid` package, bundled by Hugo only on pages that contain diagrams. Run `npm ci` before building the docs. Screenshots imported from the product live in `docs/static/images/`.
+Mermaid code fences render as diagrams. The theme loads a pinned Mermaid version from a CDN, only on pages that contain diagrams. Screenshots imported from the product live in `docs/static/images/`.
 
 ## Generated reference docs
 

@@ -4,7 +4,43 @@ description: >-
   Run agentshield against Kubernetes or AWS, learn how findings are produced and
   fixes are approved, and write plugins.
 weight: 10
+cascade:
+  type: docs
+# Explicit left nav, so the home page gets its own "Overview" entry above the
+# sections. Read by docs-theme-extras' sidebar (render-sidebar-groups); each
+# section still lists its own pages through `tree: true`. Order follows the
+# sections' weights.
+sidebar:
+  - items:
+      - title: Overview
+        page: "."
+      - page: getting-started
+        tree: true
+      - page: concepts
+        tree: true
+      - page: plugins
+        tree: true
+      - page: operations
+        tree: true
+      - page: architecture
+        tree: true
+      - page: contributing
+        tree: true
+      - page: development
+        tree: true
+      - page: reference
+        tree: true
 ---
+
+{{< landing-hero title="Run it. Read a finding. Approve a fix." >}}
+
+{{< cards >}}
+  {{< card link="getting-started/" icon="play" title="Get started" subtitle="Run agentshield locally or try the demo." >}}
+  {{< card link="concepts/" icon="light-bulb" title="How it works" subtitle="The pipeline, the graph, and how findings and fixes are produced." >}}
+{{< /cards >}}
+
+Agentshield maps how your Kubernetes and AWS workloads really talk, investigates what changes with evidence, and proposes fixes you approve. These pages cover running it, how it reasons, and how to extend it.
+
 ## Reading order for newcomers
 
 1. [What AgentShield does](/docs/concepts/overview/): the problem, the pipeline, and the components.

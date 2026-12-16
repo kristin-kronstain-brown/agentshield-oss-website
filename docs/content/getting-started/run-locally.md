@@ -44,7 +44,7 @@ make run
 
 Open `http://127.0.0.1:8088`. Within a few seconds you should see the cluster's namespaces, workloads, Pods, Services, ServiceAccounts, and Nodes, and the relationships between them. A fresh kind cluster has roughly 250 resources. Select a resource in **Environment graph** to see its neighborhood, identity, and where each fact came from:
 
-![The Environment graph view: a Service's neighborhood on the left, and its kind, namespace, identity claim, and assertions on the right.](/docs/images/ui-graph-neighborhood.png)
+![The Environment graph view: a Service's neighborhood on the left, and its kind, namespace, identity claim, and assertions on the right.](/images/ui-graph-neighborhood.png)
 
 *The graph view, shown with Storybook demo data.*
 

@@ -1,0 +1,6 @@
+{{- /* Google Tag Manager <noscript> fallback (params.gtmContainer). The theme has
+       no hook right after <body>, so it sits in the footer hook, which is still
+       inside <body> on every page. The script half is in custom/head-end.html. */ -}}
+{{- with site.Params.gtmContainer }}
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ . }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+{{- end }}

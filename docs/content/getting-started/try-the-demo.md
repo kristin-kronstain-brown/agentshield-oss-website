@@ -30,7 +30,7 @@ The playground starts with a clean findings view.
 3. Click **Prepare** on a remediation to see the exact change, then **Approve and apply**. The simulated graph updates and the finding is invalidated.
 4. Click **Reset** to return to the clean environment.
 
-![The approval sheet showing the provider, target Pod, proposed NetworkPolicy, and approval controls.](/docs/images/ui-remediation-approval.png)
+![The approval sheet showing the provider, target Pod, proposed NetworkPolicy, and approval controls.](/images/ui-remediation-approval.png)
 
 *The remediation approval sheet, shown with Storybook demo data.*
 
