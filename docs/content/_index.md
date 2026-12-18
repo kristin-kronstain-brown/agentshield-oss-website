@@ -34,7 +34,7 @@ sidebar:
 
 {{< landing-hero title="Run it. Read a finding. Approve a fix." >}}
 
-{{< cards >}}
+{{< cards cols="2" >}}
   {{< card link="getting-started/" icon="play" title="Get started" subtitle="Run agentshield locally or try the demo." >}}
   {{< card link="concepts/" icon="light-bulb" title="How it works" subtitle="The pipeline, the graph, and how findings and fixes are produced." >}}
 {{< /cards >}}

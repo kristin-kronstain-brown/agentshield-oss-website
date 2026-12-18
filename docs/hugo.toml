@@ -22,7 +22,7 @@ lastmod = ["lastmod", "date", "publishDate"]
 # transitively through docs-theme-extras). `markdown` emits a raw <page>.md
 # beside each HTML page, and `llms` emits /docs/llms.txt.
 [outputs]
-home = ["HTML", "llms"]
+home = ["HTML", "markdown", "llms"]
 page = ["HTML", "markdown"]
 section = ["HTML", "markdown", "llms"]
 
@@ -92,6 +92,9 @@ prodHost = "https://agent-shield.dev"
 # bare mark from public/brand, not imgs/mark-color.svg, whose purple tile would
 # show as a box behind the headline.
 productMark = "brand/mark-color.svg"
+# Hide "Connect to Docs MCP" in the Copy as Markdown menu: the Solo docs MCP
+# service it opens does not index agentshield.
+docsMcp = false
 
 [params.theme]
 default = "system"
@@ -121,10 +124,6 @@ showOnLanding = true
 displayCopyright = false
 displayPoweredBy = false
 
-[params.editURL]
-enable = true
-base = "https://github.com/agentshield-dev/website/edit/main/docs/content"
-
 [params.search]
 enable = true
 type = "flexsearch"
@@ -137,8 +136,8 @@ docsIntro = "agentshield is open source defense for Kubernetes and AWS. It learn
 
 # The marketing site and the blog live at the site root on the same origin, not
 # under the /docs baseURL. Hugo would prefix a root-relative `url` with /docs, so
-# these entries set `localHref`, which layouts/_partials/navbar-link.html emits
-# verbatim. Clicking then stays on the current host (localhost, a preview, or
+# these entries set `localHref`, which the theme's navbar emits verbatim on the
+# desktop bar and in the mobile menu. Clicking then stays on the current host (localhost, a preview, or
 # production).
 [[menu.main]]
 name = "Website"
